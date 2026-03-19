@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+
+  <!-- A-Frame -->
+  <script src="https://aframe.io/releases/1.4.0/aframe.min.js"></script>
+
+  <!-- AR.js -->
+  <script src="https://cdn.jsdelivr.net/gh/AR-js-org/AR.js/aframe/build/aframe-ar.js"></script>
+</head>
+
+<body style="margin:0; overflow:hidden;">
+
+<a-scene embedded arjs>
+
+  <!-- Marker (hiro default) -->
+  <a-marker preset="hiro">
+
+    <!-- First Model -->
+    <a-entity 
+      gltf-model="model1.glb"
+      scale="0.5 0.5 0.5"
+      position="0 0 0">
+    </a-entity>
+
+    <!-- Second Model -->
+    <a-entity 
+      id="model2"
+      gltf-model="model2.glb"
+      scale="0.5 0.5 0.5"
+      position="1 0 0"
+      visible="false">
+    </a-entity>
+
+  </a-marker>
+
+  <a-entity camera></a-entity>
+
+</a-scene>
+
+<!-- Button -->
+<button onclick="showSecond()" 
+style="position:fixed; bottom:20px; left:20px; padding:12px;">
+View More
+</button>
+
+<script>
+function showSecond() {
+  document.getElementById("model2")
+    .setAttribute("visible", "true");
+}
+</script>
+
+</body>
+</html>
